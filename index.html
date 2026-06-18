@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Padaria do Bairro</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+
+  <!-- ═══════════════════════════════════════════
+       HEADER — alterna entre as duas visões
+  ════════════════════════════════════════════ -->
+  <header class="header">
+    <div class="header-inner">
+      <div class="brand">
+        <span class="brand-icon">🥐</span>
+        <h1 class="brand-name">Padaria do Bairro</h1>
+      </div>
+      <nav class="view-toggle">
+        <button class="toggle-btn active" id="btnCliente" onclick="mudarVisao('cliente')">
+          Fazer Pedido
+        </button>
+        <button class="toggle-btn" id="btnPadaria" onclick="mudarVisao('padaria')">
+          Painel da Padaria
+        </button>
+      </nav>
+    </div>
+  </header>
+
+  <!-- ═══════════════════════════════════════════
+       VISÃO DO CLIENTE
+  ════════════════════════════════════════════ -->
+  <main id="visaoCliente" class="view active">
+    <div class="container">
+
+      <!-- Passo 1: Catálogo -->
+      <section class="step-card">
+        <div class="step-header">
+          <span class="step-badge">1</span>
+          <h2>Escolha seus itens</h2>
+        </div>
+
+        <div class="catalog-grid" id="catalogoGrid">
+          <!-- Gerado via JS -->
+        </div>
+      </section>
+
+      <!-- Passo 2: Horário -->
+      <section class="step-card">
+        <div class="step-header">
+          <span class="step-badge">2</span>
+          <h2>Quando vai retirar?</h2>
+        </div>
+
+        <div class="time-picker">
+          <label class="time-label" for="horario">Horário de retirada</label>
+          <select id="horario" class="time-select">
+            <!-- Gerado via JS -->
+          </select>
+        </div>
+      </section>
+
+      <!-- Passo 3: Resumo + Finalizar -->
+      <section class="step-card">
+        <div class="step-header">
+          <span class="step-badge">3</span>
+          <h2>Resumo do pedido</h2>
+        </div>
+
+        <div id="resumoPedido" class="order-summary">
+          <p class="summary-empty">Nenhum item selecionado ainda.</p>
+        </div>
+
+        <div class="order-total" id="totalContainer" style="display:none">
+          <span>Total</span>
+          <strong id="totalValor">R$ 0,00</strong>
+        </div>
+
+        <p class="payment-note">💵 Pagamento na retirada (dinheiro ou Pix)</p>
+
+        <button class="btn-primary" id="btnFinalizar" onclick="finalizarPedido()">
+          Confirmar Pedido
+        </button>
+      </section>
+
+    </div>
+  </main>
+
+  <!-- ═══════════════════════════════════════════
+       MODAL DE CONFIRMAÇÃO
+  ════════════════════════════════════════════ -->
+  <div id="modalConfirmacao" class="modal-overlay" style="display:none">
+    <div class="modal-box">
+      <div class="modal-icon">✅</div>
+      <h2 class="modal-title">Pedido Confirmado!</h2>
+      <p class="modal-subtitle">Seu código de retirada:</p>
+      <div class="codigo-retirada" id="codigoRetirada">#PAD042</div>
+      <div class="modal-details" id="modalDetalhes"></div>
+      <p class="modal-payment">Pague na retirada — traga este código!</p>
+      <button class="btn-primary" onclick="fecharModal()">Entendido</button>
+    </div>
+  </div>
+
+  <!-- ═══════════════════════════════════════════
+       VISÃO DA PADARIA
+  ════════════════════════════════════════════ -->
+  <main id="visaoPadaria" class="view">
+    <div class="container">
+
+      <div class="painel-header">
+        <h2 class="painel-title">Painel de Pedidos</h2>
+        <span class="painel-date" id="painelDate"></span>
+      </div>
+
+      <div id="painelVazio" class="painel-empty">
+        <p>🧺 Nenhum pedido ainda.</p>
+        <p>Os pedidos aparecerão aqui assim que os clientes confirmarem.</p>
+      </div>
+
+      <div id="painelPedidos" class="pedidos-horario">
+        <!-- Gerado via JS -->
+      </div>
+
+    </div>
+  </main>
+
+  <script src="js/dados.js"></script>
+  <script src="js/cliente.js"></script>
+  <script src="js/padaria.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
